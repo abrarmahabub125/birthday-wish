@@ -396,3 +396,11 @@ body {
 }
 
 /* No media queries needed - clamp() handles all screen sizes responsively */
+
+/* ===== TOUCH DRAG DROP-ZONE HIGHLIGHT ===== */
+.drop-zone-active {
+  background-color: rgba(255, 105, 180, 0.12) !important;
+  outline: 2px dashed rgba(255, 105, 180, 0.5);
+  outline-offset: -2px;
+  border-radius: 1rem;
+}

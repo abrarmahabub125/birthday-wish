@@ -1,27 +1,118 @@
-import { useState, useEffect } from 'react';
-import celebrateGif from '../../../images/celebrate.gif';
-import { AnimatedText } from './AnimatedText';
-import { Heart, Sparkles, MoonStar } from 'lucide-react';
-import { WISH_MESSAGES, WISH_PAGE_TEXT } from '../../data/messages';
-import { playHBD, stopHBD } from '../../utils/audioUtils';
+import { useState, useEffect } from "react";
+import celebrateGif from "../../../images/celebrate.gif";
+import { AnimatedText } from "./AnimatedText";
+import { Heart, Sparkles, MoonStar } from "lucide-react";
+import { WISH_MESSAGES, WISH_PAGE_TEXT } from "../../data/messages";
+import { playHBD, stopHBD } from "../../utils/audioUtils";
 
 //---- BACKGROUND DECORATION ICONS WITH POSITIONS AND STYLING ----//
 
 const decorations = [
-  { Icon: Heart, top: 'top-8', left: 'left-8', color: 'text-pink-300/40', size: 'size-8', delay: '0s' },
-  { Icon: Heart, top: 'top-20', left: 'right-20', color: 'text-rose-300/30', size: 'size-6', delay: '1s' },
-  { Icon: Sparkles, top: 'bottom-20', left: 'left-20', color: 'text-pink-400/50', size: 'size-6', delay: '0.5s' },
-  { Icon: Heart, top: 'bottom-32', left: 'right-32', color: 'text-pink-300/40', size: 'size-10', delay: '1.5s' },
-  { Icon: Sparkles, top: 'top-40', left: 'right-40', color: 'text-rose-300/40', size: 'size-8', delay: '2s' },
-  { Icon: MoonStar, top: 'bottom-10', left: 'left-1/2', color: 'text-rose-400/40', size: 'size-7', delay: '0.3s' },
-  { Icon: Heart, top: 'top-1/2', left: 'left-16', color: 'text-pink-200/50', size: 'size-7', delay: '0.8s' },
-  { Icon: Sparkles, top: 'bottom-16', left: 'right-16', color: 'text-rose-400/40', size: 'size-5', delay: '1.2s' },
-  { Icon: MoonStar, top: 'top-1/4', left: 'left-1/4', color: 'text-rose-400/40', size: 'size-6', delay: '1.8s' },
+  {
+    Icon: Heart,
+    top: "top-8",
+    left: "left-8",
+    color: "text-pink-300/40",
+    size: "size-8",
+    delay: "0s",
+  },
+  {
+    Icon: Heart,
+    top: "top-20",
+    left: "right-20",
+    color: "text-rose-300/30",
+    size: "size-6",
+    delay: "1s",
+  },
+  {
+    Icon: Sparkles,
+    top: "bottom-20",
+    left: "left-20",
+    color: "text-pink-400/50",
+    size: "size-6",
+    delay: "0.5s",
+  },
+  {
+    Icon: Heart,
+    top: "bottom-32",
+    left: "right-32",
+    color: "text-pink-300/40",
+    size: "size-10",
+    delay: "1.5s",
+  },
+  {
+    Icon: Sparkles,
+    top: "top-40",
+    left: "right-40",
+    color: "text-rose-300/40",
+    size: "size-8",
+    delay: "2s",
+  },
+  {
+    Icon: MoonStar,
+    top: "bottom-10",
+    left: "left-1/2",
+    color: "text-rose-400/40",
+    size: "size-7",
+    delay: "0.3s",
+  },
+  {
+    Icon: Heart,
+    top: "top-1/2",
+    left: "left-16",
+    color: "text-pink-200/50",
+    size: "size-7",
+    delay: "0.8s",
+  },
+  {
+    Icon: Sparkles,
+    top: "bottom-16",
+    left: "right-16",
+    color: "text-rose-400/40",
+    size: "size-5",
+    delay: "1.2s",
+  },
+  {
+    Icon: MoonStar,
+    top: "top-1/4",
+    left: "left-1/4",
+    color: "text-rose-400/40",
+    size: "size-6",
+    delay: "1.8s",
+  },
   // Additional decorations for denser background
-  { Icon: Heart, top: 'top-6', left: 'right-6', color: 'text-pink-300/30', size: 'size-5', delay: '0.2s' },
-  { Icon: Sparkles, top: 'bottom-6', left: 'left-6', color: 'text-rose-300/25', size: 'size-5', delay: '0.6s' },
-  { Icon: MoonStar, top: 'top-12', left: 'right-50', color: 'text-rose-300/30', size: 'size-6', delay: '1.1s' },
-  { Icon: Heart, top: 'bottom-8', left: 'right-50', color: 'text-pink-200/30', size: 'size-6', delay: '1.4s' },
+  {
+    Icon: Heart,
+    top: "top-6",
+    left: "right-6",
+    color: "text-pink-300/30",
+    size: "size-5",
+    delay: "0.2s",
+  },
+  {
+    Icon: Sparkles,
+    top: "bottom-6",
+    left: "left-6",
+    color: "text-rose-300/25",
+    size: "size-5",
+    delay: "0.6s",
+  },
+  {
+    Icon: MoonStar,
+    top: "top-12",
+    left: "right-50",
+    color: "text-rose-300/30",
+    size: "size-6",
+    delay: "1.1s",
+  },
+  {
+    Icon: Heart,
+    top: "bottom-8",
+    left: "right-50",
+    color: "text-pink-200/30",
+    size: "size-6",
+    delay: "1.4s",
+  },
 ];
 
 // THIS FUNC SHOWS THE WISH MESSAGES WITH STYLING AND ANIMATIONS
@@ -54,16 +145,23 @@ export function WishMessage() {
         })}
       </div>
 
-      <div className="relative z-10 max-w-3xl mx-auto px-6 sm:px-8">
-        <div className="bg-white/40 backdrop-blur-sm rounded-3xl shadow-2xl p-8 sm:p-12 border border-pink-200/50">
-          <div className="flex items-center justify-center gap-3 mb-8">
-            <Heart className="text-pink-500 size-8 fill-pink-400" />
-            <Sparkles className="text-rose-400 size-6" />
-            <Heart className="text-pink-500 size-8 fill-pink-400" />
+      <div className="relative z-10 w-full max-w-3xl mx-auto px-4 py-8 sm:px-6">
+        <div className="relative bg-white/40 backdrop-blur-md rounded-3xl shadow-2xl shadow-pink-300/40 border border-pink-200/60 p-6 sm:p-10 md:p-12">
+          <span className="absolute -top-5 left-6 text-5xl text-pink-400/40 font-serif select-none">
+            “
+          </span>
+          <span className="absolute -bottom-8 right-6 text-5xl text-pink-400/40 font-serif select-none">
+            ”
+          </span>
+
+          <div className="flex items-center justify-center gap-3 mb-6 sm:mb-8">
+            <Heart className="text-pink-500 size-7 sm:size-8 fill-pink-400" />
+            <Sparkles className="text-rose-400 size-5 sm:size-6" />
+            <Heart className="text-pink-500 size-7 sm:size-8 fill-pink-400" />
           </div>
 
-          <div className="min-h-[120px] flex items-center justify-center">
-            <p className="text-2xl sm:text-3xl text-center text-pink-900/90 italic leading-relaxed">
+          <div className="min-h-[140px] sm:min-h-[130px] flex items-center justify-center">
+            <p className="text-xl sm:text-2xl md:text-3xl text-center text-pink-900/90 italic leading-relaxed max-w-xl mx-auto">
               <AnimatedText
                 key={messageIndex}
                 text={WISH_MESSAGES[messageIndex]}
@@ -73,19 +171,21 @@ export function WishMessage() {
             </p>
           </div>
 
-          <div className="mt-8 flex justify-center gap-2">
+          <div className="mt-8 flex flex-wrap justify-center gap-2">
             {WISH_MESSAGES.map((_, index) => (
               <div
                 key={index}
-                className={`size-2 rounded-full transition-all duration-300 ${
-                  index === messageIndex ? 'bg-pink-500 w-8' : 'bg-pink-300/50'
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === messageIndex
+                    ? "bg-pink-500 w-8"
+                    : "bg-pink-300/50 w-2"
                 }`}
               />
             ))}
           </div>
         </div>
 
-        <div className="text-center mt-6">
+        <div className="text-center mt-6 px-2">
           <p className="text-pink-700/60 italic text-sm">{WISH_PAGE_TEXT}</p>
         </div>
       </div>
@@ -99,5 +199,3 @@ export function WishMessage() {
     </div>
   );
 }
-
-

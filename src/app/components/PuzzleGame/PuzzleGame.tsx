@@ -19,12 +19,32 @@ export function PuzzleGame({ onHeartClick }) {
     setDragItem({
       sourceSection: section,
       idx,
-      item: data[section][idx],
+      item: data[section]?.[idx],
+    });
+  };
+
+  // ---- TOUCH SUPPORT: tap a piece to pick it up, tap a column to drop it ----//
+  const handleTapStart = (section, idx) => {
+    setDragItem((prev) => {
+      // Tapping the already-selected piece puts it back
+      if (prev?.sourceSection === section && prev?.idx === idx) return null;
+      return { sourceSection: section, idx, item: data[section]?.[idx] };
     });
   };
 
   const handleDrop = (targetSection) => {
+    // ERROR FIX: guard against stale/missing drag item so state can never get stuck
+    if (!dragItem || !dragItem.item) {
+      setDragItem(null);
+      return;
+    }
     if (!canDrop(dragItem, targetSection)) {
+      setDragItem(null);
+      return;
+    }
+
+    const sourceArr = data[dragItem.sourceSection] ?? [];
+    if (dragItem.idx < 0 || dragItem.idx >= sourceArr.length) {
       setDragItem(null);
       return;
     }
@@ -43,6 +63,11 @@ export function PuzzleGame({ onHeartClick }) {
     }
   };
 
+  // ---- TOUCH DRAG: called when a dragged piece is released over a column ----//
+  const handleTouchDragEnd = (targetSection) => {
+    handleDrop(targetSection);
+  };
+
   const handleDragOver = (e) => e.preventDefault();
 
   if (showSuccess) {
@@ -50,7 +75,7 @@ export function PuzzleGame({ onHeartClick }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-6 lg:gap-10 px-3 sm:px-6 lg:px-10 py-3 sm:py-6 lg:py-10 bg-gradient-to-br from-[#ffeef8] to-[#ffe4f1] min-h-full items-center justify-center overflow-x-hidden">
+    <div className="flex flex-col gap-3 sm:gap-6 lg:gap-10 px-4 sm:px-8 lg:px-12 py-4 sm:py-8 lg:py-10 bg-gradient-to-br from-[#ffeef8] to-[#ffe4f1] min-h-full items-center justify-center overflow-x-hidden">
       <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#c9184a] text-center mb-4 sm:mb-6 animate-pulse" style={{ textShadow: '0 2px 4px rgba(201, 24, 74, 0.15)', letterSpacing: '-0.5px' }}>
         {PUZZLE_MESSAGES.title}
       </h1>
@@ -73,6 +98,10 @@ export function PuzzleGame({ onHeartClick }) {
             onDrop={handleDrop}
             onDragOver={handleDragOver}
             onDragStart={handleDragStart}
+            onTapStart={handleTapStart}
+            onTouchDragEnd={handleTouchDragEnd}
+            selectedSource={dragItem?.sourceSection}
+            selectedIdx={dragItem?.idx}
           />
         ))}
       </div>
